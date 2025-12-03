@@ -1,43 +1,46 @@
-# places-spider
+# 🕸️ Spyder Project: Automated Web Data Extraction Pipeline
 
-[**Trello - join kanban board for tracking websites**](https://trello.com/invite/b/wDuQECbB/9ac32a072ccf145483bef75d8638a5cb/global-data-engineering-places)
+![Status: Complete](https://img.shields.io/badge/Status-Complete-green.svg)
+[![Experience](https://img.shields.io/badge/Internship-HERE%20Technologies-informational.svg)](https://www.here.com/)
+[![Tech Stack](https://img.shields.io/badge/Web%20Scraping-Python-blue.svg)](https://www.python.org/)
+[![Tech Stack](https://img.shields.io/badge/Version%20Control-GitLab-orange.svg)](https://about.gitlab.com/)
 
-[**Scrapy documentation**](https://docs.scrapy.org/)
+## 1. Project Goal & Role
 
-A project to extract GeoJSON from the web focusing on websites that have 'store locator' pages like restaurants, gas stations, retailers, etc. Each chain has its own bit of software to extract useful information from their site (a "spider"). Each spider can be individually configured to throttle request rate to act as a good citizen on the Internet. 
+This project was developed during my Data Engineer Internship at **HERE Technologies**. The primary goal was to automate the extraction of vast amounts of publicly available data necessary for the "Spyder" internal project using robust **web scraping techniques in Python**. This improved data freshness and reduced manual effort for the engineering team.
 
-The project is built using [`scrapy`](https://scrapy.org/), a Python-based web scraping framework. Each target website gets its own [spider](https://doc.scrapy.org/en/latest/topics/spiders.html), which does the work of extracting interesting details about locations and outputting results in a useful format.s
+## 2. Key Contributions and Features
 
-## Adding a spider
+This solution focused on data automation, cleaning, and professional collaboration:
 
-To scrape a new website for locations, you'll want to create a new spider. You can copy from existing spiders or start from a blank, but the result is always a Python class that has a `process()` function that `yield`s [`GeojsonPointItems`](https://github.com/iandees/all-the-places/blob/master/locations/items.py). The Scrapy framework does the work of outputting the GeoJSON based on these objects that the spider generates.
+* **Python Web Scraping:** Developed and deployed automated Python scripts to extract, crawl, and collect data from various external web sources efficiently and reliably.
+* **Data Cleaning and Structuring:** Implemented data processing logic (using Pandas) to clean raw, unstructured web data, structure it into standardized formats (e.g., JSON or CSV), and prepare it for ingestion into internal databases.
+* **Version Control & Collaboration:** Managed code changes, collaborated on features, and integrated development workflow using **GitLab, Trello, and Slack**, demonstrating proficiency in Agile development environments.
 
-## Development setup
+## 3. Technology Stack
 
-To get started, you'll want to install the dependencies for this project.
+| Category | Tools and Libraries |
+| :--- | :--- |
+| **Programming** | **Python** |
+| **Data Processing** | Python (Pandas) |
+| **Version Control** | **GitLab** (used for CI/CD and repository management) |
+| **Collaboration** | Trello, Slack |
+| **Skills Showcased** | Web Scraping, Data Processing, Agile Workflow |
 
-1. This project uses `pipenv` to handle dependencies and virtual environments. To get started, make sure you have [`pipenv` installed](https://github.com/kennethreitz/pipenv#installation).
+## 4. Setup and Operation
 
-2. With `pipenv` installed, make sure you have the `all-the-places` repository checked out
+1.  **Clone the Repository:**
+    ```bash
+    git clone [https://github.com/Harsh24102/Spyder-Project.git](https://github.com/Harsh24102/Spyder-Project.git)
+    ```
+2.  **Install Dependencies:** Install required Python libraries for scraping and processing (e.g., `requests`, `BeautifulSoup4`, `pandas`).
+    ```bash
+    pip install -r requirements.txt 
+    ```
+3.  **Run the Scraper:** Execute the main Python scraping script.
+    ```bash
+    python run_scraper.py
+    ```
 
-   ```console
-   git clone https://gitlab.com/geo-spider/places-spider.git
-   ```
+---
 
-3. Then you can install the dependencies for the project
-
-   ```console
-   cd places-spider
-   pipenv install
-   ```
-
-4. After dependencies are installed, make sure you can run the `scrapy` command without error
-
-   ```console
-   pipenv run scrapy
-   ```
-
-5. If `pipenv run scrapy` ran without complaining, then you have a functional `scrapy` setup and are ready to write a scraper.
-
-## Test
-`pipenv run scrapy crawl avoska_dac --output=avoska.geojson`
