@@ -1,46 +1,80 @@
-# 🕸️ Spyder Project: Automated Web Data Extraction Pipeline
+# 🕸️ Spyder Project — Location Data Scraping Pipeline (Scrapy)
 
-![Status: Complete](https://img.shields.io/badge/Status-Complete-green.svg)
-[![Experience](https://img.shields.io/badge/Internship-HERE%20Technologies-informational.svg)](https://www.here.com/)
-[![Tech Stack](https://img.shields.io/badge/Web%20Scraping-Python-blue.svg)](https://www.python.org/)
-[![Tech Stack](https://img.shields.io/badge/Version%20Control-GitLab-orange.svg)](https://about.gitlab.com/)
+![Python](https://img.shields.io/badge/Python-Scrapy-3776AB?logo=python&logoColor=white)
+![GeoJSON](https://img.shields.io/badge/Output-GeoJSON-2E7D32)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![Internship](https://img.shields.io/badge/Internship-HERE%20Technologies-48DAD0)
 
-## 1. Project Goal & Role
+A **Scrapy** pipeline that collects points of interest (stores, branches, fuel stations) from
+public websites and exports them as clean **GeoJSON**, built during my Data Engineer internship
+at **HERE Technologies**.
 
-This project was developed during my Data Engineer Internship at **HERE Technologies**. The primary goal was to automate the extraction of vast amounts of publicly available data necessary for the "Spyder" internal project using robust **web scraping techniques in Python**. This improved data freshness and reduced manual effort for the engineering team.
+> Built on the open-source **[All The Places](https://github.com/alltheplaces/alltheplaces)**
+> framework, which the item model, pipelines, exporters and data format (`DATA_FORMAT.md`) come
+> from. Credit to its contributors; see their repository for its licence.
 
-## 2. Key Contributions and Features
+## What it does
 
-This solution focused on data automation, cleaning, and professional collaboration:
+- **Spider** `structured_data` reads store-locator pages that publish schema.org **JSON-LD**
+  (`Store`, `LocalBusiness`, `GasStation`, …) and returns one item per location: name, address,
+  city, state, PIN/postcode, coordinates, phone, email, opening hours.
+- **Pipelines** normalise phone numbers and emails, drop duplicates, and tag each item with the
+  spider name.
+- **Exporters** write a GeoJSON `FeatureCollection` (`.geojson`) or line-delimited GeoJSON.
+- **Crawls politely:** obeys `robots.txt`, identifies itself in the user agent, waits between
+  requests and uses AutoThrottle.
 
-* **Python Web Scraping:** Developed and deployed automated Python scripts to extract, crawl, and collect data from various external web sources efficiently and reliably.
-* **Data Cleaning and Structuring:** Implemented data processing logic (using Pandas) to clean raw, unstructured web data, structure it into standardized formats (e.g., JSON or CSV), and prepare it for ingestion into internal databases.
-* **Version Control & Collaboration:** Managed code changes, collaborated on features, and integrated development workflow using **GitLab, Trello, and Slack**, demonstrating proficiency in Agile development environments.
+## Project structure
 
-## 3. Technology Stack
+```
+scrapy.cfg              Scrapy project config
+locations/
+  settings.py           crawl settings (robots.txt, delays, pipelines, exporters)
+  items.py              GeojsonPointItem (the fields of one location)
+  pipelines.py          normalisation, de-duplication, spider tagging
+  exporters.py          GeoJSON / line-delimited GeoJSON output
+  operations.py         phone and email clean-up
+  opening_hours.py      opening-hours normalisation (Russian day names → OSM format)
+  categories.py         place category list
+  extensions.py         writes crawl stats to a JSON file
+  spiders/
+    structured_data.py  generic JSON-LD store-locator spider
+tests/                  pytest tests (run offline)
+scripts/                Docker entry point and helpers to run all spiders
+Dockerfile, Pipfile     environment
+```
 
-| Category | Tools and Libraries |
-| :--- | :--- |
-| **Programming** | **Python** |
-| **Data Processing** | Python (Pandas) |
-| **Version Control** | **GitLab** (used for CI/CD and repository management) |
-| **Collaboration** | Trello, Slack |
-| **Skills Showcased** | Web Scraping, Data Processing, Agile Workflow |
+## Run it
 
-## 4. Setup and Operation
+```bash
+git clone https://github.com/Harsh24102/Spyder-Project.git
+cd Spyder-Project
+pip install scrapy pytest          # or: pipenv install
 
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/Harsh24102/Spyder-Project.git](https://github.com/Harsh24102/Spyder-Project.git)
-    ```
-2.  **Install Dependencies:** Install required Python libraries for scraping and processing (e.g., `requests`, `BeautifulSoup4`, `pandas`).
-    ```bash
-    pip install -r requirements.txt 
-    ```
-3.  **Run the Scraper:** Execute the main Python scraping script.
-    ```bash
-    python run_scraper.py
-    ```
+python -m pytest                   # 5 offline tests
+scrapy list                        # available spiders
+scrapy crawl structured_data -a urls="https://example.com/store-locator" -O stores.geojson
+```
 
----
+Only crawl sites whose terms of use allow it.
 
+## Fixes (Oct 2026)
+
+- **Project could not start:** Scrapy expects a `locations` package (`scrapy.cfg`, imports,
+  `Dockerfile`), but the files sat in the repository root and there were no spiders. Files moved
+  into `locations/` and a working spider added.
+- **GeoJSON export wrote plain JSON:** the exporters overrode a method current Scrapy no longer
+  calls. Fixed, and coordinates of 0 are no longer dropped.
+- **Normalisation:** a single phone string was split into characters and emails became nested
+  lists. Both fixed; the pipeline is now switched on.
+- **Settings:** now obeys `robots.txt` with an honest user agent (was ignoring robots.txt and
+  posing as Chrome); quieter logging.
+- **Scripts:** `run.sh` had Windows line endings and failed in the Linux container;
+  `run_local.sh` contained Windows batch syntax. Both fixed.
+
+## What I worked on
+
+Writing and testing spiders, cleaning scraped fields into the standard format, and collaborating
+through GitLab, Trello and Slack in an agile team.
+
+**Tech:** Python · Scrapy · GeoJSON · Docker · Pipenv · pytest · GitLab

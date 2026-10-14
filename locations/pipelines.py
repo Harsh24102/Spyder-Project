@@ -20,21 +20,28 @@ from locations.operations import extract_phone, extract_email
 #         return item
 
 
+def _as_list(value):
+    """Accept a single string or a list; a plain string used to be split into characters."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    return [v for v in value if v is not None]
+
+
 class NormalizationPipeline(object):
     def process_item(self, item, spider):
-        
-        if 'phone' in item and item.get('phone') != None:
-            phones = item.get('phone')
-            item['phone'] = [extract_phone(phone) for phone in phones if phone != None]
-        else:
-            item['phone'] = []
+        phones = [extract_phone(p) for p in _as_list(item.get('phone'))]
+        item['phone'] = [p for p in phones if p]
 
-        if 'email' in item and item.get('email') != None:
-            emails = item.get('email')
-            item['email'] = [extract_email(email) for email in emails if email != None]
-        else:
-            item['email'] = []
-        
+        # extract_email returns a list per input, so flatten instead of nesting lists
+        emails = []
+        for raw in _as_list(item.get('email')):
+            for email in extract_email(raw):
+                if email not in emails:
+                    emails.append(email)
+        item['email'] = emails
+
         return item
 
 class DuplicatesPipeline(object):
@@ -43,6 +50,8 @@ class DuplicatesPipeline(object):
         self.ids_seen = set()
 
     def process_item(self, item, spider):
+        if not item.get('ref'):
+            raise DropItem("Item has no 'ref': %s" % item)
         ref = (spider.name, item['ref'])
         if ref in self.ids_seen:
             raise DropItem("Duplicate item found: %s" % item)

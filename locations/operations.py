@@ -14,15 +14,17 @@ def extract_phone(phone: str) -> str:
 
     return "".join(re.findall(r'\d', phone))
 
-def extract_email(email: str) -> str:
+def extract_email(email: str) -> list:
     '''
+    Return every email address found in the text.
+
     Input examples:
     sd hellowoeld@mail.com asdfsadfasd
     [sadasd] hellowoeld@mail.com,sas
 
     Output example:
-    hellowoeld@mail.com
-    hellowoeld@mail.com
+    ['hellowoeld@mail.com']
+    ['hellowoeld@mail.com']
     '''
 
     return re.findall(r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+', email)
