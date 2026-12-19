@@ -24,6 +24,35 @@ at **HERE Technologies**.
 - **Crawls politely:** obeys `robots.txt`, identifies itself in the user agent, waits between
   requests and uses AutoThrottle.
 
+## Sample output
+
+[`examples/sample_output.geojson`](examples/sample_output.geojson) is a real run of the spider
+against [`examples/demo_store_locator.html`](examples/demo_store_locator.html), a store-locator page
+for a **fictional** chain with 20 outlets across India. Open the GeoJSON file on GitHub to see the
+points on a map. Each feature looks like this:
+
+```json
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Demo Chai Co. Noida",
+    "addr:street": "Shop 10, Main Market",
+    "addr:city": "Noida",
+    "addr:state": "Uttar Pradesh",
+    "addr:postcode": "201301",
+    "phones": {"Store": ["919853464097"]},
+    "operatingHours": {"Store": "Mo-Su 08:00-22:00"}
+  },
+  "geometry": {"type": "Point", "coordinates": [77.30803, 28.56659]}
+}
+```
+
+Reproduce it offline:
+
+```bash
+scrapy crawl structured_data -a urls="file://$PWD/examples/demo_store_locator.html" -O my_output.geojson
+```
+
 ## Project structure
 
 ```
@@ -40,6 +69,7 @@ locations/
   spiders/
     structured_data.py  generic JSON-LD store-locator spider
 tests/                  pytest tests (run offline)
+examples/               fictional locator page + the GeoJSON the spider produced from it
 scripts/                Docker entry point and helpers to run all spiders
 Dockerfile, Pipfile     environment
 ```
@@ -49,9 +79,9 @@ Dockerfile, Pipfile     environment
 ```bash
 git clone https://github.com/Harsh24102/Spyder-Project.git
 cd Spyder-Project
-pip install scrapy pytest          # or: pipenv install
+pip install -r requirements.txt    # or: pipenv install
 
-python -m pytest                   # 5 offline tests
+python -m pytest                   # 6 offline tests
 scrapy list                        # available spiders
 scrapy crawl structured_data -a urls="https://example.com/store-locator" -O stores.geojson
 ```

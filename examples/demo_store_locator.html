@@ -1,0 +1,410 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Demo Chai Co. store locator (fictional test page)</title>
+<!-- Fictional business for demonstrating the spider. Coordinates are approximate city centres. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Noida",
+   "telephone": "+91 9853464097",
+   "email": "noida@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 10, Main Market",
+    "addressLocality": "Noida",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "201301",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 28.56659,
+    "longitude": 77.30803
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. New Delhi",
+   "telephone": "+91 9881924865",
+   "email": "newdelhi@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 7, Main Market",
+    "addressLocality": "New Delhi",
+    "addressRegion": "Delhi",
+    "postalCode": "110001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 28.62613,
+    "longitude": 77.19902
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Gurugram",
+   "telephone": "+91 9878106871",
+   "email": "gurugram@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 14, Main Market",
+    "addressLocality": "Gurugram",
+    "addressRegion": "Haryana",
+    "postalCode": "122002",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 28.441,
+    "longitude": 77.02395
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Ghaziabad",
+   "telephone": "+91 9819375836",
+   "email": "ghaziabad@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 16, Main Market",
+    "addressLocality": "Ghaziabad",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "201001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 28.65283,
+    "longitude": 77.45078
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Dehradun",
+   "telephone": "+91 9885893910",
+   "email": "dehradun@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 8, Main Market",
+    "addressLocality": "Dehradun",
+    "addressRegion": "Uttarakhand",
+    "postalCode": "248001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 30.3344,
+    "longitude": 78.03743
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Jaipur",
+   "telephone": "+91 9888248519",
+   "email": "jaipur@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 4, Main Market",
+    "addressLocality": "Jaipur",
+    "addressRegion": "Rajasthan",
+    "postalCode": "302001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 26.91548,
+    "longitude": 75.78317
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Ahmedabad",
+   "telephone": "+91 9839673100",
+   "email": "ahmedabad@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 3, Main Market",
+    "addressLocality": "Ahmedabad",
+    "addressRegion": "Gujarat",
+    "postalCode": "380009",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 23.02477,
+    "longitude": 72.55673
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Pune",
+   "telephone": "+91 9866255890",
+   "email": "pune@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 10, Main Market",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "postalCode": "411001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 18.52203,
+    "longitude": 73.85954
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Mumbai",
+   "telephone": "+91 9885196458",
+   "email": "mumbai@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 12, Main Market",
+    "addressLocality": "Mumbai",
+    "addressRegion": "Maharashtra",
+    "postalCode": "400001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 18.92292,
+    "longitude": 72.83825
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Bengaluru",
+   "telephone": "+91 9835215622",
+   "email": "bengaluru@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 24, Main Market",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 12.9555,
+    "longitude": 77.60308
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Hyderabad",
+   "telephone": "+91 9885748230",
+   "email": "hyderabad@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 4, Main Market",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "postalCode": "500001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 17.38976,
+    "longitude": 78.48656
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Chennai",
+   "telephone": "+91 9881366283",
+   "email": "chennai@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 28, Main Market",
+    "addressLocality": "Chennai",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "600001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 13.09379,
+    "longitude": 80.26932
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Kolkata",
+   "telephone": "+91 9870825377",
+   "email": "kolkata@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 24, Main Market",
+    "addressLocality": "Kolkata",
+    "addressRegion": "West Bengal",
+    "postalCode": "700001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 22.56459,
+    "longitude": 88.37568
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Lucknow",
+   "telephone": "+91 9842762079",
+   "email": "lucknow@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 6, Main Market",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "226001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 26.84968,
+    "longitude": 80.94721
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Chandigarh",
+   "telephone": "+91 9856100526",
+   "email": "chandigarh@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 29, Main Market",
+    "addressLocality": "Chandigarh",
+    "addressRegion": "Chandigarh",
+    "postalCode": "160017",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 30.72482,
+    "longitude": 76.79861
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Indore",
+   "telephone": "+91 9825846520",
+   "email": "indore@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 33, Main Market",
+    "addressLocality": "Indore",
+    "addressRegion": "Madhya Pradesh",
+    "postalCode": "452001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 22.71632,
+    "longitude": 75.86799
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Bhopal",
+   "telephone": "+91 9830399018",
+   "email": "bhopal@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 32, Main Market",
+    "addressLocality": "Bhopal",
+    "addressRegion": "Madhya Pradesh",
+    "postalCode": "462001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 23.25677,
+    "longitude": 77.43108
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Kochi",
+   "telephone": "+91 9820418044",
+   "email": "kochi@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 36, Main Market",
+    "addressLocality": "Kochi",
+    "addressRegion": "Kerala",
+    "postalCode": "682011",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 9.93412,
+    "longitude": 76.28232
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Patna",
+   "telephone": "+91 9852110478",
+   "email": "patna@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 22, Main Market",
+    "addressLocality": "Patna",
+    "addressRegion": "Bihar",
+    "postalCode": "800001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 25.60191,
+    "longitude": 85.14137
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "name": "Demo Chai Co. Guwahati",
+   "telephone": "+91 9887832216",
+   "email": "guwahati@demochai.example",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 30, Main Market",
+    "addressLocality": "Guwahati",
+    "addressRegion": "Assam",
+    "postalCode": "781001",
+    "addressCountry": "IN"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 26.12725,
+    "longitude": 91.71994
+   },
+   "openingHours": "Mo-Su 08:00-22:00"
+  }
+ ]
+}
+</script></head><body><h1>Demo Chai Co. stores</h1></body></html>
