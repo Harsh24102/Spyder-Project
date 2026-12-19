@@ -76,3 +76,13 @@ def test_geojson_exporter_writes_valid_feature_collection():
     assert data["type"] == "FeatureCollection"
     assert len(data["features"]) == 2
     assert data["features"][0]["geometry"]["coordinates"] == [77.3261, 28.5708]
+
+
+def test_example_page_yields_all_demo_stores():
+    from pathlib import Path
+    page = Path(__file__).resolve().parent.parent / "examples" / "demo_store_locator.html"
+    spider = StructuredDataSpider(urls="https://example.com/demo")
+    response = HtmlResponse(url="https://example.com/demo", body=page.read_bytes(), encoding="utf-8")
+    items = list(spider.parse(response))
+    assert len(items) == 20
+    assert all(i["lat"] and i["lon"] and i["postcode"] for i in items)
